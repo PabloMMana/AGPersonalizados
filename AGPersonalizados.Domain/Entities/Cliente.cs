@@ -1,0 +1,15 @@
+﻿namespace AGPersonalizados.Domain.Entities
+{
+    public class Cliente
+    {
+        public int Id { get; set; }
+        public string Nome { get; set; }
+        public string Email { get; set; }
+        public string Telefone { get; set; }
+        public string Endereco { get; set; }
+
+       // public int LoginId { get; set; } // Chave estrangeira
+       // public Login Login { get; set; }
+       // public ICollection<Pedido> Pedidos { get; set; } = new List<Pedido>();
+    }
+}
