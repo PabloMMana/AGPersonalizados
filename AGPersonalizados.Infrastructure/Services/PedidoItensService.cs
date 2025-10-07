@@ -38,5 +38,10 @@ namespace AGPersonalizados.Application.Services
         {
             await _pedidoItensRepository.DeleteAsync(id);
         }
+
+        public async Task<IEnumerable<PedidoItens>> GetItensByPedidoId(int pedidoId)
+        {
+            return await _pedidoItensRepository.GetItensByPedidoIdAsync(pedidoId);
+        }
     }
 }

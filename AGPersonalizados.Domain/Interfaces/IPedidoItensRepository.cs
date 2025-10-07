@@ -11,5 +11,7 @@ namespace AGPersonalizados.Domain.Interfaces
         Task AddAsync(PedidoItens pedidoItens);
         Task UpdateAsync(PedidoItens pedidoItens);
         Task DeleteAsync(int id);
+        Task<IEnumerable<PedidoItens>> GetItensByPedidoIdAsync(int pedidoId);
+
     }
 }

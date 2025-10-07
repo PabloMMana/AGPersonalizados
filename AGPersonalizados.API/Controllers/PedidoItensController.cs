@@ -25,7 +25,7 @@ namespace AGPersonalizados.API.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(int id)
         {
-            var pedidoItens = await _pedidoItensService.GetByIdAsync(id);
+            var pedidoItens = await _pedidoItensService.GetItensByPedidoId(id);
             if (pedidoItens == null)
             {
                 return NotFound("Item de pedido não encontrado.");

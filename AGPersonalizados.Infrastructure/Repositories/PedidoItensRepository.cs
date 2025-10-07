@@ -23,7 +23,7 @@ namespace AGPersonalizados.Infrastructure.Repositories
 
         public async Task<PedidoItens> GetByIdAsync(int id)
         {
-            return await _context.PedidoItens.FirstOrDefaultAsync(pi => pi.Id == id);
+            return await _context.PedidoItens.FirstOrDefaultAsync(pi => pi.PedidoId == id);
         }
 
         public async Task AddAsync(PedidoItens pedidoItens)
@@ -31,6 +31,7 @@ namespace AGPersonalizados.Infrastructure.Repositories
             _context.PedidoItens.Add(pedidoItens);
             await _context.SaveChangesAsync();
         }
+
 
         public async Task UpdateAsync(PedidoItens pedidoItens)
         {
@@ -46,6 +47,13 @@ namespace AGPersonalizados.Infrastructure.Repositories
                 _context.PedidoItens.Remove(pedidoItens);
                 await _context.SaveChangesAsync();
             }
+        }
+        public async Task<IEnumerable<PedidoItens>> GetItensByPedidoIdAsync(int pedidoId)
+        {
+            return await _context.PedidoItens
+                .Where(pi => pi.PedidoId == pedidoId)               
+                .Include(pi => pi.Produto)                
+                .ToListAsync();
         }
     }
 }
