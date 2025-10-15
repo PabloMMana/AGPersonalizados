@@ -23,7 +23,7 @@ namespace AGPersonalizados.Infrastructure.Repositories
 
         public async Task<PedidoItens> GetByIdAsync(int id)
         {
-            return await _context.PedidoItens.FirstOrDefaultAsync(pi => pi.PedidoId == id);
+            return await _context.PedidoItens.FirstOrDefaultAsync(pi => pi.Id == id);
         }
 
         public async Task AddAsync(PedidoItens pedidoItens)
@@ -52,7 +52,7 @@ namespace AGPersonalizados.Infrastructure.Repositories
         {
             return await _context.PedidoItens
                 .Where(pi => pi.PedidoId == pedidoId)               
-                .Include(pi => pi.Produto)                
+                //.Include(pi => pi.Produto)                
                 .ToListAsync();
         }
     }
