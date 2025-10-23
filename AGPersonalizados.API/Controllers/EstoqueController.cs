@@ -50,7 +50,7 @@ namespace AGPersonalizados.API.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Put(int id, [FromBody] Estoque estoque)
         {
-            if (id != estoque.Id)
+            if (id != estoque.ProdutoId)
             {
                 return BadRequest("O ID do estoque não corresponde ao ID na URL.");
             }
