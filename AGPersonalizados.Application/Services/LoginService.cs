@@ -72,7 +72,7 @@ namespace AGPersonalizados.Application.Services
             var tokenExpiration = DateTime.UtcNow.AddHours(2); // Token válido por 2 horas
 
             
-            login.ResetTokenExpiration = tokenExpiration;
+            //login.ResetTokenExpiration = tokenExpiration;
 
             
             await _loginRepository.UpdateAsync(login);
