@@ -26,7 +26,6 @@ builder.Services.AddScoped<IPedidoItensRepository, PedidoItensRepository>();
 builder.Services.AddScoped<PedidoItensService>();
 
 
-
 builder.Services.AddScoped<IEstoqueRepository, EstoqueRepository>();
 builder.Services.AddScoped<EstoqueService>();
 

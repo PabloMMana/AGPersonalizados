@@ -1,6 +1,7 @@
 ﻿using AGPersonalizados.Application.Services;
 using AGPersonalizados.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace AGPersonalizados.API.Controllers
 {
@@ -36,6 +37,12 @@ namespace AGPersonalizados.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] Estoque estoque)
         {
+            if (!ModelState.IsValid)
+            {
+                // Retorna os detalhes exatos do erro de validação para o frontend
+                return BadRequest(ModelState);
+            }
+
             try
             {
                 await _estoqueService.AddEstoque(estoque);
@@ -50,25 +57,37 @@ namespace AGPersonalizados.API.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Put(int id, [FromBody] Estoque estoque)
         {
-            if (id != estoque.ProdutoId)
+           
+            estoque.Id = id;
+
+          
+            var estoqueExistente = await _estoqueService.GetEstoqueById(id);
+            if (estoqueExistente == null)
             {
-                return BadRequest("O ID do estoque não corresponde ao ID na URL.");
+                return NotFound("Estoque não encontrado para atualização.");
             }
+
+          
 
             try
             {
-                await _estoqueService.UpdateEstoque(estoque);
+               
+                estoqueExistente.Quantidade = estoque.Quantidade;
+                estoqueExistente.ProdutoId = estoque.ProdutoId;
+                
+
+                await _estoqueService.UpdateEstoque(estoqueExistente);
                 return NoContent();
             }
             catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                return BadRequest("Erro ao atualizar estoque: " + ex.Message);
             }
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
-        {
+            {
             var estoque = await _estoqueService.GetEstoqueById(id);
             if (estoque == null)
             {

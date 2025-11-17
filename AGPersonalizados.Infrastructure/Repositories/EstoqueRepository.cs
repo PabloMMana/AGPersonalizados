@@ -34,7 +34,7 @@ namespace AGPersonalizados.Infrastructure.Repositories
         public async Task<Estoque> GetByIdAsync(int id)
         {
             return await _context.Estoques
-                .Include(e => e.ProdutoId )
+                //.Include(e => e.ProdutoId )
                 .FirstOrDefaultAsync(c => c.Id == id);
         }
 
@@ -43,5 +43,7 @@ namespace AGPersonalizados.Infrastructure.Repositories
             _context.Estoques.Update(estoque);
             await _context.SaveChangesAsync();
         }
+
+
     }
 }
