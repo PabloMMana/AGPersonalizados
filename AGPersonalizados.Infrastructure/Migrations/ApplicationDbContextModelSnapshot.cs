@@ -67,6 +67,9 @@ namespace AGPersonalizados.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ProdutoId")
+                        .IsUnique();
+
                     b.ToTable("Estoques");
                 });
 
@@ -81,12 +84,6 @@ namespace AGPersonalizados.Infrastructure.Migrations
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ResetToken")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("ResetTokenExpiration")
-                        .HasColumnType("datetime2");
 
                     b.Property<string>("SenhaHash")
                         .IsRequired()
@@ -125,6 +122,9 @@ namespace AGPersonalizados.Infrastructure.Migrations
                     b.Property<float>("Quantidade")
                         .HasColumnType("real");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.Property<int>("ValorTotal")
                         .HasColumnType("int");
 
@@ -154,8 +154,6 @@ namespace AGPersonalizados.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ProdutoId");
 
                     b.ToTable("PedidoItens");
                 });
@@ -212,18 +210,21 @@ namespace AGPersonalizados.Infrastructure.Migrations
                     b.ToTable("Vendas");
                 });
 
-            modelBuilder.Entity("AGPersonalizados.Domain.Entities.PedidoItens", b =>
+            modelBuilder.Entity("AGPersonalizados.Domain.Entities.Estoque", b =>
                 {
-                    b.HasOne("AGPersonalizados.Domain.Entities.Produto", null)
-                        .WithMany("PedidoItens")
-                        .HasForeignKey("ProdutoId")
+                    b.HasOne("AGPersonalizados.Domain.Entities.Produto", "Produto")
+                        .WithOne("Estoque")
+                        .HasForeignKey("AGPersonalizados.Domain.Entities.Estoque", "ProdutoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Produto");
                 });
 
             modelBuilder.Entity("AGPersonalizados.Domain.Entities.Produto", b =>
                 {
-                    b.Navigation("PedidoItens");
+                    b.Navigation("Estoque")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
