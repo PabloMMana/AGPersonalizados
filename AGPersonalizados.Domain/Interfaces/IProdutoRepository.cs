@@ -9,5 +9,6 @@ namespace AGPersonalizados.Domain.Interfaces
         Task AddAsync(Produto produto);
         Task UpdateAsync(Produto produto);
         Task DeleteAsync(Produto produto);
+        Task<Produto> GetByNameAsync(string nome);
     }
 }

@@ -42,5 +42,13 @@ namespace AGPersonalizados.Infrastructure.Repositories
             _context.Produtos.Update(produto);
             await _context.SaveChangesAsync();
         }
+        public async Task<Produto> GetByNameAsync(string nome)
+        {
+            // Usa SingleOrDefaultAsync para buscar o primeiro produto com o nome exato.
+            // ToLower() ou ToUpper() garante a busca sem distinção de maiúsculas/minúsculas.
+            return await _context.Produtos
+                                 .Include(p => p.Estoque) // Opcional: Incluir o Estoque para o Service, se necessário
+                                 .SingleOrDefaultAsync(p => p.Nome.ToLower() == nome.ToLower());
+        }
     }
 }
