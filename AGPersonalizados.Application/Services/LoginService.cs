@@ -64,26 +64,81 @@ namespace AGPersonalizados.Application.Services
 
             if (login == null)
             {
-               
+                // Segurança: Sair discretamente
                 return;
             }
 
             var token = Guid.NewGuid().ToString();
             var tokenExpiration = DateTime.UtcNow.AddHours(2); // Token válido por 2 horas
 
-            
-            //login.ResetTokenExpiration = tokenExpiration;
+            // 🛑 1. ARMAZENAR TOKEN E EXPIRAÇÃO (Ajuste obrigatório para o reset funcionar)
+            login.ResetToken = token; // Assumindo que você adicionou a coluna 'ResetToken' na entidade Login
+            login.ResetTokenExpiration = tokenExpiration; // Assumindo que você adicionou a coluna 'ResetTokenExpiration'
 
-            
             await _loginRepository.UpdateAsync(login);
 
-           
-            var resetLink = $"Sua API de Front-End para resetar a senha?token={token}";
+            // 🛑 2. MUDANÇA CRÍTICA: Construção CORRETA da URL
 
+            // 🔔 SUBSTITUA ESTE VALOR PELA URL REAL DO SEU FRONTEND (React, Angular, etc.)
+            var frontendUrlBase = "http://localhost:3000";
+
+            // O link agora aponta para a rota de reset do seu FRONTEND e inclui email e token
+            var resetLink = $"{frontendUrlBase}/reset-password?email={login.Email}&token={token}";
+
+            // 🛑 3. MUDANÇA CRÍTICA: HTML do Corpo do E-mail
             var subject = "Recuperação de Senha AGPersonalizados";
-            var body = $"Clique no link a seguir para resetar sua senha: <a href='{resetLink}'>{resetLink}</a>";
+
+            // O corpo agora usa o link completo e está formatado em HTML
+            var body = $@"
+        <html>
+        <body>
+            <p>Olá,</p>
+            <p>Você solicitou uma redefinição de senha. Clique no link abaixo para criar uma nova senha:</p>
+            <p><a href='{resetLink}'>**CLIQUE AQUI PARA REDEFINIR SUA SENHA**</a></p>
+            <p>Se o link acima não funcionar, copie e cole o seguinte endereço no seu navegador: {resetLink}</p>
+            <p style='margin-top: 20px;'>Este link expirará em 2 horas. Se você não solicitou esta redefinição, ignore este e-mail.</p>
+        </body>
+        </html>";
 
             await _emailService.SendEmailAsync(login.Email, subject, body);
+        }
+
+        public async Task ResetPassword(string email, string token, string newPassword)
+        {
+            var login = await _loginRepository.GetByEmailAsync(email);
+
+            // 1. Validação do Usuário, Token e Expiração
+            if (login == null)
+            {
+                throw new InvalidOperationException("Usuário não encontrado.");
+            }
+
+            // Verificação do Token
+            if (login.ResetToken != token)
+            {
+                throw new InvalidOperationException("Token de redefinição inválido.");
+            }
+
+            // Verificação de Expiração
+            if (login.ResetTokenExpiration <= DateTime.UtcNow)
+            {
+                // Limpar o token expirado para evitar futuras tentativas
+                login.ResetToken = null;
+                login.ResetTokenExpiration = null;
+                await _loginRepository.UpdateAsync(login);
+
+                throw new InvalidOperationException("O link de redefinição expirou. Por favor, solicite um novo.");
+            }
+
+            // 2. Hash da nova senha e atualização
+            login.SenhaHash = BCrypt.Net.BCrypt.HashPassword(newPassword);
+
+            // 3. Limpar os campos de token para evitar reuso
+            login.ResetToken = null;
+            login.ResetTokenExpiration = null;
+
+            // 4. Salvar as alterações
+            await _loginRepository.UpdateAsync(login);
         }
     }
 }

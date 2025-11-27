@@ -73,12 +73,45 @@ namespace AGPersonalizados.API.Controllers
         }
 
         [HttpPost("esqueci-senha")]
-        public async Task<IActionResult> EsqueciSenha([FromBody] string email)
-        {  // geração de token e envio de e-mail
-            await _loginService.GeneratePasswordResetTokenAndSendEmail(email);
+        public async Task<IActionResult> EsqueciSenha([FromBody] EmailRequestModel model)
+        {
+            if (model == null || string.IsNullOrEmpty(model.Email))
+            {
+                return BadRequest("O e-mail é obrigatório.");
+            }
+
+            // Passar o email da propriedade do modelo para o Service
+            await _loginService.GeneratePasswordResetTokenAndSendEmail(model.Email);
 
             // Retorna OK mesmo se o e-mail não existir para evitar vazamento de informações.
             return Ok("Se o e-mail estiver cadastrado, instruções de recuperação de senha foram enviadas.");
         }
+
+        [HttpPost("resetar-senha")]
+        public async Task<IActionResult> ResetarSenha([FromBody] ResetPasswordRequestModel model)
+        {
+            if (string.IsNullOrEmpty(model.NewPassword) || string.IsNullOrEmpty(model.Token))
+            {
+                return BadRequest("Senha e Token são obrigatórios.");
+            }
+
+            try
+            {
+                // Chama o Service para validar o token e atualizar a senha
+                await _loginService.ResetPassword(model.Email, model.Token, model.NewPassword);
+
+                return Ok("Senha redefinida com sucesso.");
+            }
+            catch (InvalidOperationException ex)
+            {
+                // Retorna erro 400 se o token for inválido, expirado ou o usuário não for encontrado
+                return BadRequest(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "Erro interno ao processar a redefinição de senha.");
+            }
+        }
+
     }
 }
