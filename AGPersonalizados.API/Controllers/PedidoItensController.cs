@@ -77,5 +77,27 @@ namespace AGPersonalizados.API.Controllers
             await _pedidoItensService.DeleteAsync(id);
             return NoContent();
         }
+        [HttpPost("{id}/finalizar")]
+        public async Task<IActionResult> FinalizarItem(int id)
+        {
+            try
+            {
+                var itemAtualizado = await _pedidoItensService.FinalizarItemAsync(id);
+                return Ok(itemAtualizado);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (InvalidOperationException ex)
+            {
+                // Erro de Negócio (ex: Estoque Insuficiente)
+                return BadRequest(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "Erro interno ao processar a finalização do item.");
+            }
+        }
     }
 }

@@ -43,5 +43,27 @@ namespace AGPersonalizados.Application.Services
         {
             return await _pedidoItensRepository.GetItensByPedidoIdAsync(pedidoId);
         }
+        public async Task<PedidoItens> FinalizarItemAsync(int itemId)
+        {
+            var item = await _pedidoItensRepository.GetByIdAsync(itemId);
+
+            if (item == null)
+            {
+                throw new KeyNotFoundException($"Item de Pedido com ID {itemId} não encontrado.");
+            }
+
+            if (item.Status == 1) // Exemplo: 1 = Finalizado
+            {
+                // Já está finalizado, pode retornar sem processar o estoque novamente.
+                return item;
+            }
+
+            item.Status = 1;
+
+            // 3. Persistir a mudança no status
+            await _pedidoItensRepository.UpdateAsync(item);
+
+            return item;
+        }
     }
 }
