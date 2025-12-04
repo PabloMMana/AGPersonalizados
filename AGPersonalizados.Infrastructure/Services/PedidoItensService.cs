@@ -1,5 +1,6 @@
 ﻿using AGPersonalizados.Domain.Entities;
 using AGPersonalizados.Domain.Interfaces;
+using AGPersonalizados.Infrastructure.Services;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -8,11 +9,18 @@ namespace AGPersonalizados.Application.Services
     public class PedidoItensService
     {
         private readonly IPedidoItensRepository _pedidoItensRepository;
+        // Campo privado para o Repositório de Estoque
+        private readonly IEstoqueRepository _estoqueService;
 
-        public PedidoItensService(IPedidoItensRepository pedidoItensRepository)
+        // 🛑 CORREÇÃO CRÍTICA: O construtor deve receber e inicializar o IEstoqueRepository.
+        public PedidoItensService(
+            IPedidoItensRepository pedidoItensRepository,
+            IEstoqueRepository estoqueRepository // 1. Adicione o IEstoqueRepository ao construtor
+        )
         {
             _pedidoItensRepository = pedidoItensRepository;
-        }
+            _estoqueService = estoqueRepository; // 2. Inicialize o campo _estoqueService
+        }
 
         public async Task<IEnumerable<PedidoItens>> GetAllAsync()
         {
@@ -43,6 +51,7 @@ namespace AGPersonalizados.Application.Services
         {
             return await _pedidoItensRepository.GetItensByPedidoIdAsync(pedidoId);
         }
+
         public async Task<PedidoItens> FinalizarItemAsync(int itemId)
         {
             var item = await _pedidoItensRepository.GetByIdAsync(itemId);
@@ -53,14 +62,14 @@ namespace AGPersonalizados.Application.Services
             }
 
             if (item.Status == 1) // Exemplo: 1 = Finalizado
-            {
-                // Já está finalizado, pode retornar sem processar o estoque novamente.
+            {
                 return item;
             }
 
-            item.Status = 1;
+            // 3. A chamada aqui agora é válida pois _estoqueService não é nulo.
+            await _estoqueService.DarBaixaEstoqueAsync(item.ProdutoId, item.Quantidade);
 
-            // 3. Persistir a mudança no status
+            item.Status = 1;
             await _pedidoItensRepository.UpdateAsync(item);
 
             return item;

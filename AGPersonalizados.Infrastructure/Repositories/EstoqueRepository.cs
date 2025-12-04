@@ -43,7 +43,33 @@ namespace AGPersonalizados.Infrastructure.Repositories
             _context.Estoques.Update(estoque);
             await _context.SaveChangesAsync();
         }
+        public async Task DarBaixaEstoqueAsync(int produtoId, int quantidade)
+        {
+            // 1. Busca o estoque usando o novo método GetByProdutoIdAsync
+            var estoque = await GetByProdutoIdAsync(produtoId);
 
+            if (estoque == null)
+            {
+                throw new InvalidOperationException($"Estoque não encontrado para o Produto ID: {produtoId}");
+            }
+
+            // NOTA: A validação de estoque suficiente (if (estoque.Quantidade < quantidade))
+            // deve ser movida para o EstoqueService para seguir o padrão da Service Layer.
+
+            // 1. Aplica a baixa
+            estoque.Quantidade -= quantidade;
+
+            // 2. Persiste a mudança, usando a coleção correta no DbContext
+            _context.Estoques.Update(estoque); // 🛑 CORRIGIDO: de 'Estoque' para 'Estoques'
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<Estoque> GetByProdutoIdAsync(int produtoId)
+        {
+            // Usa a coleção Estoques do seu DbContext para encontrar o registro
+            return await _context.Estoques
+                                 .FirstOrDefaultAsync(e => e.ProdutoId == produtoId);
+        }
 
     }
 }

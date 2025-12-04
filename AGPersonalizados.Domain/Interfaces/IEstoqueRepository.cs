@@ -9,5 +9,7 @@ namespace AGPersonalizados.Domain.Interfaces
         Task AddAsync(Estoque estoque);
         Task UpdateAsync(Estoque estoque);
         Task DeleteAsync(Estoque estoque);
+        Task DarBaixaEstoqueAsync(int produtoId, int quantidade);
+        Task<Estoque> GetByProdutoIdAsync(int produtoId);
     }
 }
