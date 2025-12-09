@@ -71,7 +71,7 @@ namespace AGPersonalizados.Application.Services
             decimal valorTotalVenda = itensDoPedido.Sum(i => i.Quantidade * i.PrecoUnitario);
             decimal subTotal = itensDoPedido.Sum(i => i.Quantidade * i.PrecoUnitario);
             int quantidadeTotal = itensDoPedido.Sum(i => i.Quantidade);
-
+            pedido.Status = 1;
 
             if (itens.Any(i => i.Status != 1))
             {
@@ -84,18 +84,17 @@ namespace AGPersonalizados.Application.Services
             {
                 PedidoId = pedido.Id,
                 DataVenda = DateTime.Now,
-                ValorTotal = valorTotalVenda, // Assumindo que Pedido tem ValorTotal
+                PrecoUnitario = valorTotalVenda,
+                ValorTotal = valorTotalVenda,
                 ClienteId = pedido.ClienteId,
-                Quantidade=quantidadeTotal,
-                SubTotal=subTotal,
-                
+                Quantidade = quantidadeTotal,
+                SubTotal = subTotal,
+                Status =pedido.Status,
                 // ... outras propriedades
             };
 
-            await _vendaRepository.AddAsync(venda);
-
-            // 3. ATUALIZAR O STATUS DO PEDIDO (2 = Finalizado)
-            pedido.Status = 2;
+            await _vendaRepository.AddAsync(venda);         
+           
             await _pedidoRepository.UpdateAsync(pedido);
         }
     }
