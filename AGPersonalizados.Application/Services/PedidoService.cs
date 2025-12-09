@@ -8,12 +8,16 @@ namespace AGPersonalizados.Application.Services
     {
         private readonly IPedidoRepository _pedidoRepository;
         private readonly IProdutoRepository _produtoRepository;
-      
+        private readonly IPedidoItensRepository _pedidoItensRepository; // 🛑 NOVO
+        private readonly IVendaRepository _vendaRepository; // 🛑 NOVO
+        private readonly IPedidoItensRepository? pedidoItensRepository;
+        private readonly IVendaRepository? vendaRepository;
 
-        public PedidoService(IPedidoRepository pedidoRepository)
+        public PedidoService(IPedidoRepository pedidoRepository, IPedidoItensRepository pedidoItensRepository, IVendaRepository vendaRepository)
         {
             _pedidoRepository = pedidoRepository;
-            //_pedidoItensRepository = pedidoItensRepository;
+            _pedidoItensRepository = pedidoItensRepository;
+            _vendaRepository = vendaRepository;
         }
 
 
@@ -44,6 +48,57 @@ namespace AGPersonalizados.Application.Services
         {
             await _pedidoRepository.DeleteAsync(id);
         }
-      
+        public async Task FinalizarPedidoEGerarVendaAsync(int pedidoId)
+        {
+            var pedido = await _pedidoRepository.GetByIdAsync(pedidoId);
+
+            if (pedido == null)
+            {
+                throw new KeyNotFoundException($"Pedido com ID {pedidoId} não encontrado.");
+            }
+
+            if (pedido.Status == 1)
+            {
+                throw new InvalidOperationException("Este pedido já foi finalizado e a venda já foi registrada.");
+            }
+
+            // 1. VERIFICAÇÃO DE ITENS PENDENTES
+            // Assume que Status = 1 significa 'Item Finalizado'
+            var itens = await _pedidoItensRepository.GetItensByPedidoIdAsync(pedidoId);
+            var itensDoPedido = await _pedidoItensRepository.GetItensByPedidoIdAsync(pedidoId);
+            
+
+            decimal valorTotalVenda = itensDoPedido.Sum(i => i.Quantidade * i.PrecoUnitario);
+            decimal subTotal = itensDoPedido.Sum(i => i.Quantidade * i.PrecoUnitario);
+            int quantidadeTotal = itensDoPedido.Sum(i => i.Quantidade);
+
+
+            if (itens.Any(i => i.Status != 1))
+            {
+                // Esta mensagem de erro será usada no Front-end
+                throw new InvalidOperationException("Não é possível finalizar o pedido. Há itens pendentes de finalização (baixa de estoque).");
+            }
+
+            // 2. CRIAR E REGISTRAR A VENDA
+            var venda = new Venda
+            {
+                PedidoId = pedido.Id,
+                DataVenda = DateTime.Now,
+                ValorTotal = valorTotalVenda, // Assumindo que Pedido tem ValorTotal
+                ClienteId = pedido.ClienteId,
+                Quantidade=quantidadeTotal,
+                SubTotal=subTotal,
+                
+                // ... outras propriedades
+            };
+
+            await _vendaRepository.AddAsync(venda);
+
+            // 3. ATUALIZAR O STATUS DO PEDIDO (2 = Finalizado)
+            pedido.Status = 2;
+            await _pedidoRepository.UpdateAsync(pedido);
+        }
     }
 }
+      
+   

@@ -1,4 +1,5 @@
-﻿namespace AGPersonalizados.Domain.Entities
+﻿
+namespace AGPersonalizados.Domain.Entities
 {
     public class Venda
     {
@@ -10,6 +11,10 @@
         //public Produto Produto { get; set; }
         public int Quantidade { get; set; }
         public decimal PrecoUnitario { get; set; }
-        public decimal Subtotal { get; set; }
+        
+        public decimal SubTotal { get; set; }
+        public DateTime DataVenda { get; set; }
+        public decimal ValorTotal { get; set; }
+        public int ClienteId { get; set; }
     }
 }

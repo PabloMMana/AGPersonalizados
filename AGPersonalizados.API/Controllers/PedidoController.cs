@@ -78,7 +78,30 @@ namespace AGPersonalizados.API.Controllers
             await _pedidoService.DeletePedidoAsync(id);
             return NoContent();
         }
+        [HttpPost("{id}/finalizar")] // Ex: POST /api/pedidos/10/finalizar
+        public async Task<IActionResult> FinalizarPedido(int id)
+        {
+            try
+            {
+                await _pedidoService.FinalizarPedidoEGerarVendaAsync(id);
 
-       
+                return Ok(new { message = $"Pedido {id} finalizado e venda registrada com sucesso!" });
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound($"Pedido com ID {id} não encontrado.");
+            }
+            catch (InvalidOperationException ex)
+            {
+                // 🛑 Retorna o erro de validação para o Front-end
+                return BadRequest(new { message = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Erro interno ao finalizar pedido: {ex.Message}");
+            }
+        }
+
+
     }
 }

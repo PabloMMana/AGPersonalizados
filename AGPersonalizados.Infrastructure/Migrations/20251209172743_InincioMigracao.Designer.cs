@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AGPersonalizados.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250904141912_Cliente")]
-    partial class Cliente
+    [Migration("20251209172743_InincioMigracao")]
+    partial class InincioMigracao
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -69,6 +69,9 @@ namespace AGPersonalizados.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ProdutoId")
+                        .IsUnique();
 
                     b.ToTable("Estoques");
                 });
@@ -128,6 +131,9 @@ namespace AGPersonalizados.Infrastructure.Migrations
                     b.Property<float>("Quantidade")
                         .HasColumnType("real");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.Property<int>("ValorTotal")
                         .HasColumnType("int");
 
@@ -156,9 +162,10 @@ namespace AGPersonalizados.Infrastructure.Migrations
                     b.Property<int>("Quantidade")
                         .HasColumnType("int");
 
-                    b.HasKey("Id");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
-                    b.HasIndex("ProdutoId");
+                    b.HasKey("Id");
 
                     b.ToTable("PedidoItens");
                 });
@@ -195,6 +202,12 @@ namespace AGPersonalizados.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DataVenda")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("PedidoId")
                         .HasColumnType("int");
 
@@ -207,7 +220,10 @@ namespace AGPersonalizados.Infrastructure.Migrations
                     b.Property<int>("Quantidade")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Subtotal")
+                    b.Property<decimal>("SubTotal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("ValorTotal")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
@@ -215,18 +231,21 @@ namespace AGPersonalizados.Infrastructure.Migrations
                     b.ToTable("Vendas");
                 });
 
-            modelBuilder.Entity("AGPersonalizados.Domain.Entities.PedidoItens", b =>
+            modelBuilder.Entity("AGPersonalizados.Domain.Entities.Estoque", b =>
                 {
-                    b.HasOne("AGPersonalizados.Domain.Entities.Produto", null)
-                        .WithMany("PedidoItens")
-                        .HasForeignKey("ProdutoId")
+                    b.HasOne("AGPersonalizados.Domain.Entities.Produto", "Produto")
+                        .WithOne("Estoque")
+                        .HasForeignKey("AGPersonalizados.Domain.Entities.Estoque", "ProdutoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Produto");
                 });
 
             modelBuilder.Entity("AGPersonalizados.Domain.Entities.Produto", b =>
                 {
-                    b.Navigation("PedidoItens");
+                    b.Navigation("Estoque")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
