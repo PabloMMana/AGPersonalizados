@@ -71,7 +71,7 @@ namespace AGPersonalizados.Application.Services
             decimal valorTotalVenda = itensDoPedido.Sum(i => i.Quantidade * i.PrecoUnitario);
             decimal subTotal = itensDoPedido.Sum(i => i.Quantidade * i.PrecoUnitario);
             int quantidadeTotal = itensDoPedido.Sum(i => i.Quantidade);
-            pedido.Status = 1;
+           // pedido.Status = itensDoPedido.Sum(i);
 
             if (itens.Any(i => i.Status != 1))
             {

@@ -14,6 +14,8 @@ namespace AGPersonalizados.Infrastructure.Context
         public DbSet<Pedido> Pedidos { get; set; }
         public DbSet<Venda> Vendas { get; set; }
         public DbSet<PedidoItens> PedidoItens { get; set; }
+        public DbSet<Compra> Compras { get; set; }
+
         public object Estoque { get; internal set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

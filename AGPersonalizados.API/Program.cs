@@ -17,6 +17,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 // Injeção de Dependência da Camada de Domínio/Infraestrutura
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
+builder.Services.AddScoped<ICompraRepository, CompraRepository>();
+builder.Services.AddScoped<CompraService>();
 builder.Services.AddScoped<IProdutoRepository, ProdutoRepository>();
 builder.Services.AddScoped<ILoginRepository, LoginRepository>();
 builder.Services.AddScoped<IEmailService, EmailService>();// Adicione as injeções para o Produto
@@ -24,14 +26,10 @@ builder.Services.AddScoped<IProdutoRepository, ProdutoRepository>();
 builder.Services.AddScoped<ProdutoService>();
 builder.Services.AddScoped<IPedidoItensRepository, PedidoItensRepository>();
 builder.Services.AddScoped<PedidoItensService>();
-
-
 builder.Services.AddScoped<IEstoqueRepository, EstoqueRepository>();
 builder.Services.AddScoped<EstoqueService>();
-
-builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
+builder.Services.AddScoped<IPedidoRepository,PedidoRepository>();
 builder.Services.AddScoped<PedidoService>();
-
 builder.Services.AddScoped<IVendaRepository, VendaRepository>();
 builder.Services.AddScoped<VendaService>();
 // Adicione os outros repositórios aqui
