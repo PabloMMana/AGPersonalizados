@@ -32,6 +32,9 @@ builder.Services.AddScoped<IPedidoRepository,PedidoRepository>();
 builder.Services.AddScoped<PedidoService>();
 builder.Services.AddScoped<IVendaRepository, VendaRepository>();
 builder.Services.AddScoped<VendaService>();
+builder.Services.AddScoped<IFornecedorRepository, FornecedorRepository>();
+builder.Services.AddScoped<FornecedorService>();
+
 // Adicione os outros repositórios aqui
 
 // Injeção de Dependência da Camada de Aplicação

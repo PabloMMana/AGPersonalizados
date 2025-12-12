@@ -15,6 +15,7 @@ namespace AGPersonalizados.Infrastructure.Context
         public DbSet<Venda> Vendas { get; set; }
         public DbSet<PedidoItens> PedidoItens { get; set; }
         public DbSet<Compra> Compras { get; set; }
+        public DbSet<Fornecedor> Fornecedores { get; set; }
 
         public object Estoque { get; internal set; }
 
