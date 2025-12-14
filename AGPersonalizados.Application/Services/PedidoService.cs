@@ -51,7 +51,7 @@ namespace AGPersonalizados.Application.Services
         public async Task FinalizarPedidoEGerarVendaAsync(int pedidoId)
         {
             var pedido = await _pedidoRepository.GetByIdAsync(pedidoId);
-
+           
             if (pedido == null)
             {
                 throw new KeyNotFoundException($"Pedido com ID {pedidoId} não encontrado.");
@@ -70,8 +70,8 @@ namespace AGPersonalizados.Application.Services
 
             decimal valorTotalVenda = itensDoPedido.Sum(i => i.Quantidade * i.PrecoUnitario);
             decimal subTotal = itensDoPedido.Sum(i => i.Quantidade * i.PrecoUnitario);
-            int quantidadeTotal = itensDoPedido.Sum(i => i.Quantidade);
-           // pedido.Status = itensDoPedido.Sum(i);
+            int quantidadeTotal = itensDoPedido.Sum(i => i.Quantidade);            
+            pedido.Status = 1;
 
             if (itens.Any(i => i.Status != 1))
             {
@@ -92,10 +92,11 @@ namespace AGPersonalizados.Application.Services
                 Status =pedido.Status,
                 // ... outras propriedades
             };
-
+            pedido.Status = 1;
+            await _pedidoRepository.UpdateAsync(pedido);
             await _vendaRepository.AddAsync(venda);         
            
-            await _pedidoRepository.UpdateAsync(pedido);
+            
         }
     }
 }

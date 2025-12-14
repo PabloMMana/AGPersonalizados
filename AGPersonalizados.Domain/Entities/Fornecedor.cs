@@ -14,8 +14,8 @@ namespace AGPersonalizados.Domain.Entities
         public string Email { get; set; }
         public string Telefone { get; set; }
         public string Endereco { get; set; }
-        public string DTCad { get; set; }
-        public int Ativo { get; set; }
+        public string? DTCad { get; set; }
+        public int? Ativo { get; set; }
 
 
     }

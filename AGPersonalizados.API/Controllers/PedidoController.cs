@@ -83,6 +83,7 @@ namespace AGPersonalizados.API.Controllers
         {
             try
             {
+
                 await _pedidoService.FinalizarPedidoEGerarVendaAsync(id);
 
                 return Ok(new { message = $"Pedido {id} finalizado e venda registrada com sucesso!" });

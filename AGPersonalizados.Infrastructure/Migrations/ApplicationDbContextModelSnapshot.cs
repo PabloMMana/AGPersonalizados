@@ -106,7 +106,7 @@ namespace AGPersonalizados.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Ativo")
+                    b.Property<int?>("Ativo")
                         .HasColumnType("int");
 
                     b.Property<string>("CNPJ")
@@ -114,7 +114,6 @@ namespace AGPersonalizados.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("DTCad")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
