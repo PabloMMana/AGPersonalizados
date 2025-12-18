@@ -34,6 +34,8 @@ builder.Services.AddScoped<IVendaRepository, VendaRepository>();
 builder.Services.AddScoped<VendaService>();
 builder.Services.AddScoped<IFornecedorRepository, FornecedorRepository>();
 builder.Services.AddScoped<FornecedorService>();
+builder.Services.AddScoped<ICompraItensRepository, CompraItensRepository>();
+builder.Services.AddScoped<CompraItensService>();
 
 // Adicione os outros repositórios aqui
 

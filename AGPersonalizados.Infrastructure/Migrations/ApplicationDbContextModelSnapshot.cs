@@ -76,6 +76,38 @@ namespace AGPersonalizados.Infrastructure.Migrations
                     b.ToTable("Compras");
                 });
 
+            modelBuilder.Entity("AGPersonalizados.Domain.Entities.CompraItens", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CompraId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("PrecoUnitario")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ProdutoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CompraItens", (string)null);
+                });
+
             modelBuilder.Entity("AGPersonalizados.Domain.Entities.Estoque", b =>
                 {
                     b.Property<int>("Id")

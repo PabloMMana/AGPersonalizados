@@ -16,11 +16,15 @@ namespace AGPersonalizados.Infrastructure.Context
         public DbSet<PedidoItens> PedidoItens { get; set; }
         public DbSet<Compra> Compras { get; set; }
         public DbSet<Fornecedor> Fornecedores { get; set; }
+        public DbSet<CompraItens> CompraItens { get; set; }
 
         public object Estoque { get; internal set; }
+        //public object CompraItens { get; internal set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<CompraItens>().ToTable("CompraItens");
             //Configurações de relacionamento
             //modelBuilder.Entity<Cliente>()
             //    .HasOne(c => c.Login)
