@@ -67,7 +67,7 @@ namespace AGPersonalizados.Application.Services
             }
 
             // 3. A chamada aqui agora é válida pois _estoqueService não é nulo.
-            await _estoqueService.DarBaixaEstoqueAsync(item.ProdutoId, item.Quantidade);
+            await _estoqueService.AtualizaEstoqueAsync(item.ProdutoId, item.Quantidade);
 
             item.Status = 1;
             await _compraItensRepository.UpdateAsync(item);
