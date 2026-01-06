@@ -77,5 +77,19 @@ namespace AGPersonalizados.API.Controllers
             await _compraService.DeleteCompra(id);
             return NoContent();
         }
+        [HttpPost("{id}/finalizar")]
+        public async Task<IActionResult> Finalizar(int id)
+        {
+            try
+            {
+                await _compraService.FinalizarCompraAsync(id);
+                return Ok(new { message = "Compra finalizada com sucesso e estoque atualizado!" });
+            }
+            catch (Exception ex)
+            {
+                // O BadRequest retorna a mensagem de erro da validação (ex: itens pendentes)
+                return BadRequest(new { message = ex.Message });
+            }
+        }
     }
 }
