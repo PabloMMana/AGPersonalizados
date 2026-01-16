@@ -8,15 +8,14 @@ namespace AGPersonalizados.Domain.Entities
         {
         public int Id { get; set; }
 
-        [Required] // Garante que a Quantidade é enviada
+        [Required] 
         public int Quantidade { get; set; }
 
-        [Required] // Garante que o ProdutoId é enviado
+        [Required] 
         public int ProdutoId { get; set; }
 
         [JsonIgnore]
-        // Mude para o tipo anulável (Produto?) se a validação padrão estiver falhando
-        // public Produto Produto { get; set; }  // Se falhar, use: 
-        public Produto? Produto { get; set; } // <--- TENTE ISSO
+        
+        public Produto? Produto { get; set; }
     }
     }

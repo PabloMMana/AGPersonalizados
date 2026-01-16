@@ -24,13 +24,13 @@ namespace AGPersonalizados.Application.Services
 
         public async Task AddFornecedor(Fornecedor fornecedor)
         {
-            // Lógica de negócio, validações, etc.
+            
             await _fornecedorRepository.AddAsync(fornecedor);
         }
 
         public async Task UpdateFornecedor(Fornecedor fornecedor)
         {
-            // Lógica de negócio
+          
             await _fornecedorRepository.UpdateAsync(fornecedor);
         }
 

@@ -24,13 +24,13 @@ namespace AGPersonalizados.Application.Services
 
         public async Task AddVenda(Venda venda)
         {
-            // Lógica de negócio, validações, etc.
+          
             await _vendaRepository.AddAsync(venda);
         }
 
         public async Task UpdateVenda(Venda venda)
         {
-            // Lógica de negócio
+          
             await _vendaRepository.UpdateAsync(venda);
         }
 

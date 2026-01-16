@@ -8,8 +8,8 @@ namespace AGPersonalizados.Application.Services
     {
         private readonly IPedidoRepository _pedidoRepository;
         private readonly IProdutoRepository _produtoRepository;
-        private readonly IPedidoItensRepository _pedidoItensRepository; // 🛑 NOVO
-        private readonly IVendaRepository _vendaRepository; // 🛑 NOVO
+        private readonly IPedidoItensRepository _pedidoItensRepository; 
+        private readonly IVendaRepository _vendaRepository; 
         private readonly IPedidoItensRepository? pedidoItensRepository;
         private readonly IVendaRepository? vendaRepository;
 
@@ -29,13 +29,13 @@ namespace AGPersonalizados.Application.Services
 
         public async Task AddPedido(Pedido pedido)
         {
-            // Lógica de negócio, validações, etc.
+            
             await _pedidoRepository.AddAsync(pedido);
         }
 
         public async Task UpdatePedido(Pedido pedido)
         {
-            // Lógica de negócio
+           
             await _pedidoRepository.UpdateAsync(pedido);
         }
 
@@ -62,8 +62,7 @@ namespace AGPersonalizados.Application.Services
                 throw new InvalidOperationException("Este pedido já foi finalizado e a venda já foi registrada.");
             }
 
-            // 1. VERIFICAÇÃO DE ITENS PENDENTES
-            // Assume que Status = 1 significa 'Item Finalizado'
+          
             var itens = await _pedidoItensRepository.GetItensByPedidoIdAsync(pedidoId);
             var itensDoPedido = await _pedidoItensRepository.GetItensByPedidoIdAsync(pedidoId);
             
@@ -75,11 +74,11 @@ namespace AGPersonalizados.Application.Services
 
             if (itens.Any(i => i.Status != 1))
             {
-                // Esta mensagem de erro será usada no Front-end
+                
                 throw new InvalidOperationException("Não é possível finalizar o pedido. Há itens pendentes de finalização (baixa de estoque).");
             }
 
-            // 2. CRIAR E REGISTRAR A VENDA
+            
             var venda = new Venda
             {
                 PedidoId = pedido.Id,
@@ -90,7 +89,7 @@ namespace AGPersonalizados.Application.Services
                 Quantidade = quantidadeTotal,
                 SubTotal = subTotal,
                 Status =pedido.Status,
-                // ... outras propriedades
+              
             };
             pedido.Status = 1;
             await _pedidoRepository.UpdateAsync(pedido);

@@ -24,13 +24,13 @@ namespace AGPersonalizados.Application.Services
 
         public async Task AddCliente(Cliente cliente)
         {
-            // Lógica de negócio, validações, etc.
+            
             await _clienteRepository.AddAsync(cliente);
         }
 
         public async Task UpdateCliente(Cliente cliente)
         {
-            // Lógica de negócio
+          
             await _clienteRepository.UpdateAsync(cliente);
         }
 

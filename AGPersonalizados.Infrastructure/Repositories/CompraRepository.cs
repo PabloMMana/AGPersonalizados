@@ -35,7 +35,7 @@ namespace AGPersonalizados.Infrastructure.Repositories
         {
             var compra = await _context.Compras.FindAsync(id);
 
-            // Se o cliente não for encontrado, FindAsync retorna null
+           
             return await _context.Compras
          .Include(c => c.Itens)
          .FirstOrDefaultAsync(c => c.Id == id);

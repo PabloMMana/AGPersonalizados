@@ -9,17 +9,16 @@ namespace AGPersonalizados.Application.Services
     public class CompraItensService
     {
         private readonly ICompraItensRepository _compraItensRepository;
-        // Campo privado para o Repositório de Estoque
         private readonly IEstoqueRepository _estoqueService;
 
-        // 🛑 CORREÇÃO CRÍTICA: O construtor deve receber e inicializar o IEstoqueRepository.
+        
         public CompraItensService(
             ICompraItensRepository compraItensRepository,
-            IEstoqueRepository estoqueRepository // 1. Adicione o IEstoqueRepository ao construtor
+            IEstoqueRepository estoqueRepository 
         )
         {
             _compraItensRepository = compraItensRepository;
-            _estoqueService = estoqueRepository; // 2. Inicialize o campo _estoqueService
+            _estoqueService = estoqueRepository; 
         }
 
         public async Task<IEnumerable<CompraItens>> GetAllAsync()
@@ -61,12 +60,12 @@ namespace AGPersonalizados.Application.Services
                 throw new KeyNotFoundException($"Item de Compra com ID {itemId} não encontrado.");
             }
 
-            if (item.Status == 1) // Exemplo: 1 = Finalizado
+            if (item.Status == 1) 
             {
                 return item;
             }
 
-            // 3. A chamada aqui agora é válida pois _estoqueService não é nulo.
+            
             await _estoqueService.AtualizaEstoqueAsync(item.ProdutoId, item.Quantidade);
 
             item.Status = 1;

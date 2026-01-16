@@ -12,10 +12,6 @@
         public int ValorTotal { get; set; }
         public int Status { get; set; }
 
-        //public object PedidoItens { get; set; }
-        //public Cliente Cliente { get; set; }
-        //public ICollection<Venda> Itens { get; set; } = new List<Venda>();
-        //public ICollection<PedidoItens> PedidoItens { get; set; }
-        //public ICollection<PedidoItens> ProdutoId { get; set; }
+       
     }
 }

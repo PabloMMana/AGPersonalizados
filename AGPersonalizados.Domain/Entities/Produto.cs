@@ -7,7 +7,6 @@
         public string Descricao { get; set; }
         public decimal Preco { get; set; }
         public Estoque Estoque { get; set; }
-        //public ICollection<Venda> Vendas { get; set; } = new List<Venda>();
-       // public ICollection<PedidoItens> PedidoItens { get; set; }
+      
     }
 }
