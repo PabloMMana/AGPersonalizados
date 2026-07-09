@@ -109,7 +109,9 @@ namespace AGPersonalizados.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("CompraItens", (string)null);
+                    b.HasIndex("CompraId");
+
+                    b.ToTable("CompraItens");
                 });
 
             modelBuilder.Entity("AGPersonalizados.Domain.Entities.Estoque", b =>
@@ -335,6 +337,15 @@ namespace AGPersonalizados.Infrastructure.Migrations
                     b.ToTable("Vendas");
                 });
 
+            modelBuilder.Entity("AGPersonalizados.Domain.Entities.CompraItens", b =>
+                {
+                    b.HasOne("AGPersonalizados.Domain.Entities.Compra", null)
+                        .WithMany("Itens")
+                        .HasForeignKey("CompraId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AGPersonalizados.Domain.Entities.Estoque", b =>
                 {
                     b.HasOne("AGPersonalizados.Domain.Entities.Produto", "Produto")
@@ -344,6 +355,11 @@ namespace AGPersonalizados.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Produto");
+                });
+
+            modelBuilder.Entity("AGPersonalizados.Domain.Entities.Compra", b =>
+                {
+                    b.Navigation("Itens");
                 });
 
             modelBuilder.Entity("AGPersonalizados.Domain.Entities.Produto", b =>

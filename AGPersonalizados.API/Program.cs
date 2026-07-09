@@ -13,7 +13,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Configuração do DbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"),
+    sqlServerOptions => sqlServerOptions.EnableRetryOnFailure()));
 
 // Injeção de Dependência da Camada de Domínio/Infraestrutura
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
@@ -36,6 +37,7 @@ builder.Services.AddScoped<IFornecedorRepository, FornecedorRepository>();
 builder.Services.AddScoped<FornecedorService>();
 builder.Services.AddScoped<ICompraItensRepository, CompraItensRepository>();
 builder.Services.AddScoped<CompraItensService>();
+
 
 // Adicione os outros repositórios aqui
 

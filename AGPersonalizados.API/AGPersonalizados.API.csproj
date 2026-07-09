@@ -29,6 +29,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AGPersonalizados.Application\AGPersonalizados.Application.csproj" />
+    <ProjectReference Include="..\AGPersonalizados.Infrastructure\AGPersonalizados.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

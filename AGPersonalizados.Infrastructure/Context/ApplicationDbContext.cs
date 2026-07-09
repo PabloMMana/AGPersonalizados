@@ -1,5 +1,7 @@
 ﻿using AGPersonalizados.Domain.Entities;
+using AGPersonalizados.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Fornecedor = AGPersonalizados.Domain.Entities.Fornecedor;
 
 namespace AGPersonalizados.Infrastructure.Context
 {
@@ -16,15 +18,8 @@ namespace AGPersonalizados.Infrastructure.Context
         public DbSet<PedidoItens> PedidoItens { get; set; }
         public DbSet<Compra> Compras { get; set; }
         public DbSet<Fornecedor> Fornecedores { get; set; }
-        public DbSet<CompraItens> CompraItens { get; set; }
+        public DbSet<CompraItens> CompraItens { get; set; }        
         public object Estoque { get; internal set; }
-       
-
-
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<CompraItens>().ToTable("CompraItens");
-            
-        }
+      
     }
 }
